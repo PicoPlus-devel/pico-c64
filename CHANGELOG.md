@@ -24,6 +24,13 @@ audio go out over HDMI or DVI, and a USB keyboard works as the C64 keyboard.
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) is not fast enough for the C64.
 
+# v0.3.1
+
+## Changes
+
+- Includes the changes of v0.3_bl below, which so far were only in pico-bootLoader's SD-card archive.
+- The settings menu now marks SAVE with an asterisk when *Joystick port*, *Fast disk load*, *Keyboard layout* or *Machine* is changed, as it does for the other settings.
+
 # v0.3_bl
 
 This version is built for [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader) only, and is included in its SD-card archive. It has no release of its own: without pico-bootLoader, keep using v0.3.
