@@ -139,7 +139,7 @@ static void init_settings_visibility(void)
     v[MOPT_FONT_COLOR] = 1;
     v[MOPT_FONT_BACK_COLOR] = 1;
     v[MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER;
-    v[MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8);
+    v[MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19);
     v[MOPT_OVERCLOCK] = 0;                      // one clock per board (see Clocks)
     v[MOPT_DISK] = 1;                           // in-game only (menu.cpp); N/A without a 1541 ROM
     v[MOPT_CASSETTE] = 1;
@@ -631,7 +631,7 @@ static void __not_in_flash_func(c64_line)(int y, const uint8_t *pixels)
 // line. Otherwise - the 40 columns, the menu - the driver's own callback shows the
 // framebuffer.
 // =====================================================================================
-#if HSTX
+#if FRENS_HDMI
 extern "C" void scanline_callbackfunc(uint32_t v_scanline, uint32_t active_line, uint32_t *buff);
 
 #define VDC_LINE_BYTES (MODE_H_ACTIVE_PIXELS / 2)
@@ -739,6 +739,91 @@ static void vdc_hide(void)
         vdcShown = false;
         busy_wait_us(100);
     }
+}
+#elif FRENS_LCD
+// =====================================================================================
+// The C128's 80 columns on the LCD (HW_CONFIG 19)
+//
+// The LCD has no scanline callback: the picture goes into the framebuffer in RGB555, as
+// the 40 columns do. The VDC's 640 pixels are halved to the display's 320, each pair shown
+// as one pixel in the average of its two colours; its lines are shown one to one (HDMI
+// shows each twice), in the middle of the 240, with the border colour above and below.
+// Core 0 draws the whole screen again whenever the C128's picture changes.
+// =====================================================================================
+#define VDC_LINE_BYTES 320
+
+static uint16_t vdc_half[256];          // a byte of two RGBI numbers: their average in RGB555
+static uint8_t vdcLine[VDC_LINE_BYTES] __attribute__((aligned(4)));
+static int vdcLines = 200;
+static uint32_t vdcSignature;
+
+static void vdc_init_output(void)
+{
+    static const uint8_t rgbi[16][3] = {
+        {0x00, 0x00, 0x00}, {0x55, 0x55, 0x55}, {0x00, 0x00, 0xAA}, {0x55, 0x55, 0xFF},
+        {0x00, 0xAA, 0x00}, {0x55, 0xFF, 0x55}, {0x00, 0xAA, 0xAA}, {0x55, 0xFF, 0xFF},
+        {0xAA, 0x00, 0x00}, {0xFF, 0x55, 0x55}, {0xAA, 0x00, 0xAA}, {0xFF, 0x55, 0xFF},
+        {0xAA, 0x55, 0x00}, {0xFF, 0xFF, 0x55}, {0xAA, 0xAA, 0xAA}, {0xFF, 0xFF, 0xFF},
+    };
+    for (int i = 0; i < 256; i++)
+    {
+        const uint8_t *a = rgbi[i & 15], *b = rgbi[i >> 4];
+        int r = (a[0] + b[0] + 1) / 2, g = (a[1] + b[1] + 1) / 2, bl = (a[2] + b[2] + 1) / 2;
+        vdc_half[i] = ((r >> 3) << 10) | ((g >> 3) << 5) | (bl >> 3);
+    }
+}
+
+// After each frame: the screen the C128 shows now (40/80 DISPLAY); the VDC's picture
+// drawn again when it changed
+static void vdc_update(bool shown)
+{
+    if (!shown)
+    {
+        if (vdcShown)
+        {
+            // Black until the VIC has drawn its picture again (next frame)
+            memset(get_display_line(0), 0, SCREENWIDTH * SCREENHEIGHT * sizeof(WORD));
+            vdcShown = false;
+            cbm_screen_invalidate();
+        }
+        return;
+    }
+    int lines = std::min(cbm_vdc_lines(), SCREENHEIGHT);
+    uint32_t signature = cbm_screen_signature();
+    if (vdcShown && signature == vdcSignature && lines == vdcLines)
+    {
+        return;
+    }
+    vdcSignature = signature;
+    vdcLines = lines;
+    vdcShown = true;                    // the VIC leaves the framebuffer alone from now on
+    cbm_vdc_line(-1, vdcLine);
+    const WORD border = vdc_half[vdcLine[0]];
+    const int top = (SCREENHEIGHT - lines) / 2;
+    for (int y = 0; y < SCREENHEIGHT; y++)
+    {
+        WORD *dst = get_display_line(y);
+        const int vy = y - top;
+        if ((unsigned)vy >= (unsigned)lines)
+        {
+            for (int x = 0; x < SCREENWIDTH; x++)
+            {
+                dst[x] = border;
+            }
+            continue;
+        }
+        cbm_vdc_line(vy, vdcLine);
+        for (int x = 0; x < SCREENWIDTH; x++)
+        {
+            dst[x] = vdc_half[vdcLine[x]];
+        }
+    }
+}
+
+// Back to the framebuffer (for the menu): nothing on core 1 to wait for
+static void vdc_hide(void)
+{
+    vdcShown = false;
 }
 #else
 static void vdc_init_output(void) {}
@@ -2524,7 +2609,7 @@ int main()
     printf("pico-c64 (Commodore 64/128) %s\n", SWVERSION);
     printf("Build date: %s  time: %s\n", __DATE__, __TIME__);
     printf("CPU freq: %d kHz\n", clock_get_hz(clk_sys) / 1000);
-#if HSTX
+#if FRENS_HDMI
     printf("HSTX freq: %d\n", clock_get_hz(clk_hstx) / 1000);
 #endif
     printf("Stack size: %d bytes\n", PICO_STACK_SIZE);

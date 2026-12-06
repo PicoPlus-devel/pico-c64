@@ -24,6 +24,13 @@ audio go out over HDMI or DVI, and a USB keyboard works as the C64 keyboard.
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) is not fast enough for the C64.
 
+# Next release
+
+## What's new
+
+- **Adafruit Fruit Jam Touch Deck.** The emulator now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. The Commodore 128 runs on it as well, with its 80-column screen shown at half its width. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-c64#fruit-jam-touch-deck).
+- **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
+
 # v0.3.1
 
 ## Changes
@@ -146,6 +153,7 @@ boards and their pinouts are the same, but pico-c64 runs on RP2350 boards only.
 |:--|:--|
 | Adafruit Metro RP2350 | [picoC64_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [picoC64_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFruitJam_arm_piousb.uf2) |
+| Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
 | Adafruit Feather RP2350 + TLV320DAC3100 | [picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [picoC64_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_WaveShareRP2350PiZero_arm_piousb.uf2) |
 
