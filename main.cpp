@@ -579,11 +579,7 @@ static void build_palette(void)
     for (int i = 0; i < 16; i++)
     {
         uint8_t r = c64_rgb[i][0], g = c64_rgb[i][1], b = c64_rgb[i][2];
-#if HSTX
-        c64_palette[i] = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);     // RGB555
-#else
-        c64_palette[i] = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);      // RGB444
-#endif
+        c64_palette[i] = FRENS_RGB(r, g, b);
     }
     for (int i = 0; i < 256; i++)
     {
@@ -593,11 +589,7 @@ static void build_palette(void)
 
 static inline WORD *get_display_line(int y)
 {
-#if HSTX
-    return hstx_getlineFromFramebuffer(y);
-#else
-    return &Frens::framebuffer[y * 320];
-#endif
+    return Frens::Video::fbLine(y);
 }
 
 // The C128's 80 columns are in the framebuffer while they are shown (see below)
@@ -2442,12 +2434,7 @@ static void processPerFrame(void)
 #if NES_PIN_CLK != -1
     nespad_read_start();
 #endif
-    auto count =
-#if !HSTX
-        dvi_->getFrameCounter();
-#else
-        hstx_getframecounter();
-#endif
+    auto count = Frens::Video::frameCount();
     Frens::blinkLed((count / 60) & 1);
 #if NES_PIN_CLK != -1
     nespad_read_finish();
