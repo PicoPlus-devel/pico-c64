@@ -25,7 +25,7 @@ Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck 
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) is not fast enough for the C64.
 
-# Next release
+# v0.4
 
 ## What's new
 
