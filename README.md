@@ -2,7 +2,9 @@
 
 A Commodore 64 and Commodore 128 emulator for the Raspberry Pi Pico 2 (RP2350). It runs
 programs, disk images, tapes and cartridges from an SD card and puts the picture and sound
-on a TV or monitor over HDMI or DVI. A USB keyboard works as the computer's keyboard and
+on a TV or monitor over HDMI or DVI.
+Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) and the [PicoPocket handhelds](#picopocket-and-picopocket-royale).
+A USB keyboard works as the computer's keyboard and
 game controllers as its joysticks.
 
 Ported by Frank Hoedemakers ([fhoedemakers](https://github.com/fhoedemakers)), with AI
@@ -120,6 +122,8 @@ the [releases page](https://github.com/PicoPlus-devel/pico-c64/releases/latest).
 | Board | Video output | PSRAM | Commodore 128 | Build command | Release binary |
 | ----- | ------------ | ----- | ------------- | ------------- | -------------- |
 | [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) | HSTX | 8 MB | Yes | `./bld.sh -c 8` | `picoC64_AdafruitFruitJam_arm_piousb.uf2` |
+| [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) with the [Fruit Jam Touch Deck 2.8"](#fruit-jam-touch-deck) | LCD | 8 MB | Yes | `./bld.sh -c 19` | `picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
+| [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) handhelds | LCD | None | No | `./bld.sh -c 20` | `picoC64_PicoPocket_arm.uf2` |
 | [Pico 2 or Pimoroni Pico Plus 2 with an Adafruit DVI breakout and microSD breakout](https://github.com/PicoPlus-devel/pico-infonesPlus#raspberry-pi-pico-or-pico-2-setup-with-adafruit-hardware-and-breadboard), on a breadboard or on the [PicoNES PCB](#custom-pcbs) | HSTX | Pico Plus 2: 8 MB | With a Pico Plus 2 | `./bld.sh -c 2 -2` | `picoC64_AdafruitDVISD_pico2_arm.uf2` |
 | [Adafruit Metro RP2350](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-metro-rp2350) — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 5` | `picoC64_AdafruitMetroRP2350_arm.uf2` |
 | [Adafruit Feather RP2350](https://www.adafruit.com/product/6000) with a TLV320DAC3100 DAC and a microSD breakout — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 14` | `picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2` |
@@ -138,11 +142,12 @@ Boards marked *untested* build and are released, but have not been tried on real
 The Adafruit Feather RP2350, Spotpear and Murmulator boards have no setup section in the
 pico-infonesPlus readme: wire them according to their own documentation.
 
-- **Video and clock.** Boards with HSTX video run the RP2350 at 384 MHz, boards that use
-  the PicoDVI driver at 252 MHz. Both put out 60 Hz. There is no Overclock setting.
-- **Commodore 128.** It needs HSTX video for its 80 columns and PSRAM for its second 64 KB
-  of RAM and its larger ROMs. On other boards the C128 entries and `.d71` files are not
-  offered.
+- **Video and clock.** Boards with HSTX video, and the Fruit Jam with the Touch Deck, run
+  the RP2350 at 384 MHz, boards that use the PicoDVI driver at 252 MHz. HDMI and DVI run at
+  60 Hz. There is no Overclock setting.
+- **Commodore 128.** It needs HSTX video or the Touch Deck for its 80 columns, and PSRAM
+  for its second 64 KB of RAM and its larger ROMs. On other boards the C128 entries and
+  `.d71` files are not offered.
 
 ### PSRAM
 
@@ -156,6 +161,58 @@ disk is held in memory as a whole. Without PSRAM:
 - A cartridge is written to flash before it starts, and the board restarts once.
 - Disks are read through a two-track cache, see [Disks](#disks).
 - The disk and tape lists in the settings menu show at most 24 files.
+
+### Fruit Jam Touch Deck
+
+<img src="docs/images/TouchDeck.jpg" width="400" alt="The Fruit Jam Touch Deck 2.8-inch display (Rev A) on a Fruit Jam">
+
+The [Adafruit Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) is a
+320x240 display that plugs onto the Adafruit Fruit Jam and is used instead of a monitor.
+There is no HDMI output. Flash `picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2` instead
+of the Fruit Jam binary.
+
+- The C64's picture is shown as on a monitor, one pixel of the C64 to one pixel of the
+  display. The C128 runs as well; its 80-column screen is shown at half its width, see
+  [Display and timing](#display-and-timing).
+- Sound comes from the speaker or the headphone jack of the Fruit Jam. Its volume is set in
+  the settings menu, as on the Fruit Jam.
+- The settings menu does not offer *Screen Mode*, *Scanline Type*, *Display Mode*,
+  *External Audio* and *Overscan fix in menu*: the display has no scanlines and no
+  overscan, and the sound always comes from the Fruit Jam.
+- The [serial keyboard](#serial-keyboard) is not available: the buttons of the Touch Deck
+  use the pins of the Fruit Jam's serial port.
+- The touch screen and the buttons of the Touch Deck are not used.
+- The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the
+  emulator's log messages, and in USB drive mode also as a drive.
+
+### PicoPocket and PicoPocket Royale
+
+The [PicoPocket and PicoPocket Royale](https://github.com/Megazoids-Hut/PicoPocket-Royale)
+are handhelds by Megazoid's Hut, built around a Raspberry Pi Pico 2, with a 320x240 display,
+a D-pad, four buttons, a speaker and a microSD card slot. Both use the same file,
+`picoC64_PicoPocket_arm.uf2`. Only the Pico 2 (RP2350) versions of the handhelds are
+supported.
+
+- **Buttons:** the D-pad is the joystick, A is fire and B is SPACE. X is START (RUN/STOP when
+  pressed on its own) and Y is SELECT, so Y + X opens the settings menu. RETURN and F1, which
+  other controllers have on X and Y, are not on the handhelds' buttons; programs are started
+  from the menu, see [Starting a program](#starting-a-program).
+- **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
+  of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
+  picture looks like a photographic negative, set **Invert Colors** in the settings menu to
+  ON. The choice is stored in `/lcd.txt` on the SD card and applies to every emulator and to
+  [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). The file can also be
+  written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
+- **Video:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck), one pixel of the C64
+  to one pixel of the display.
+- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone
+  jack, at a fixed level.
+- **No PSRAM:** the C64 runs as described under [PSRAM](#psram); the Commodore 128 is not
+  offered.
+- **Serial keyboard:** on GPIO 0 (TX) and GPIO 1 (RX) of the expansion connector.
+
+Support for these handhelds was contributed by Gavin Knight
+([DynaMight1124](https://github.com/DynaMight1124)).
 
 ## Custom PCBs
 
@@ -261,7 +318,8 @@ cartridge is read in place from where the menu loaded it, in flash or in PSRAM.
 
 ## Commodore 128
 
-The C128 runs on boards with HSTX video and PSRAM, see [Supported boards](#supported-boards).
+The C128 runs on boards with HSTX video and PSRAM, and on the Fruit Jam with the
+[Touch Deck](#fruit-jam-touch-deck), see [Supported boards](#supported-boards).
 
 It starts from `C128 BASIC.c128`, from a `.d71` disk, or from a `.d64` or `.g64` disk when
 **Machine** in the settings menu is set to C128. A disk that starts itself (a boot sector,
@@ -454,6 +512,11 @@ The C64 is a PAL machine and runs at 50 frames a second; the HDMI/DVI output run
 60 Hz, so one frame in six is shown twice. The picture is the 320 pixels of the C64's
 display window with 20 lines of border above and below; the side borders are not shown.
 The C128's 80-column screen is shown with its 640 pixels, each line twice.
+
+On the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) the C64's picture is shown one pixel
+to one, as on a monitor. The C128's 80-column screen is shown at half its width: each pair
+of pixels becomes one pixel in the average of their two colours, and each line is shown
+once, in the middle of the display. The text is smaller and less sharp than on a monitor.
 
 ## Known issues
 

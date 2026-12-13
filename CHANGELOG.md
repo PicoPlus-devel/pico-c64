@@ -4,6 +4,7 @@
 based on the [esp32cbm](https://github.com/rlucencic/esp32cbm) emulation core by Robert
 Lucencic. Programs, disk images, tapes and cartridges are loaded from an SD card, video and
 audio go out over HDMI or DVI, and a USB keyboard works as the C64 keyboard.
+Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 [Binaries for every board configuration are at the end of this page](#downloads___).
 
@@ -23,6 +24,14 @@ audio go out over HDMI or DVI, and a USB keyboard works as the C64 keyboard.
 
 > [!IMPORTANT]
 > RP2350 only. The original Raspberry Pi Pico (RP2040) is not fast enough for the C64.
+
+# Next release
+
+## What's new
+
+- **Adafruit Fruit Jam Touch Deck.** The emulator now runs on an Adafruit Fruit Jam with the [Fruit Jam Touch Deck 2.8"](https://www.adafruit.com/product/6562) display instead of a monitor, with sound from the speaker or the headphone jack of the Fruit Jam. The Commodore 128 runs on it as well, with its 80-column screen shown at half its width. See [Fruit Jam Touch Deck](https://github.com/PicoPlus-devel/pico-c64#fruit-jam-touch-deck).
+- **PicoPocket and PicoPocket Royale.** The emulator now runs on these handhelds (Raspberry Pi Pico 2 versions), using their own display, buttons and speaker. If the colors look wrong, switch on Invert Colors in the settings menu. See [PicoPocket and PicoPocket Royale](https://github.com/PicoPlus-devel/pico-c64/blob/main/README.md#picopocket-and-picopocket-royale).
+- **USB controllers.** A USB controller that briefly stopped responding stayed unresponsive until it was plugged in again. It now recovers by itself.
 
 # v0.3.1
 
@@ -146,6 +155,8 @@ boards and their pinouts are the same, but pico-c64 runs on RP2350 boards only.
 |:--|:--|
 | Adafruit Metro RP2350 | [picoC64_AdafruitMetroRP2350_arm.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitMetroRP2350_arm.uf2) |
 | Adafruit Fruit Jam | [picoC64_AdafruitFruitJam_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFruitJam_arm_piousb.uf2) |
+| Adafruit Fruit Jam with the Fruit Jam Touch Deck | [picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2) |
+| PicoPocket and PicoPocket Royale | [picoC64_PicoPocket_arm.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_PicoPocket_arm.uf2) |
 | Adafruit Feather RP2350 + TLV320DAC3100 | [picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2) |
 | Waveshare RP2350-PiZero | [picoC64_WaveShareRP2350PiZero_arm_piousb.uf2](https://github.com/PicoPlus-devel/pico-c64/releases/latest/download/picoC64_WaveShareRP2350PiZero_arm_piousb.uf2) |
 
