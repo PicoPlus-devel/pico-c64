@@ -2,7 +2,9 @@
 
 A Commodore 64 and Commodore 128 emulator for the Raspberry Pi Pico 2 (RP2350). It runs
 programs, disk images, tapes and cartridges from an SD card and puts the picture and sound
-on a TV or monitor over HDMI or DVI. A USB keyboard works as the computer's keyboard and
+on a TV or monitor over HDMI or DVI.
+Besides HDMI, LCD screens are supported, starting with the [Fruit Jam Touch Deck](#fruit-jam-touch-deck) and the [PicoPocket handhelds](#picopocket-and-picopocket-royale).
+A USB keyboard works as the computer's keyboard and
 game controllers as its joysticks.
 
 Ported by Frank Hoedemakers ([fhoedemakers](https://github.com/fhoedemakers)), with AI

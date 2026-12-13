@@ -4,6 +4,7 @@
 based on the [esp32cbm](https://github.com/rlucencic/esp32cbm) emulation core by Robert
 Lucencic. Programs, disk images, tapes and cartridges are loaded from an SD card, video and
 audio go out over HDMI or DVI, and a USB keyboard works as the C64 keyboard.
+Besides HDMI, LCD screens are supported, starting with the Fruit Jam Touch Deck and the PicoPocket handhelds.
 
 [Binaries for every board configuration are at the end of this page](#downloads___).
 
