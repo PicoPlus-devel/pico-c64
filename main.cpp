@@ -25,6 +25,8 @@
 #include "tusb.h"
 
 #include "gamepad.h"
+#include "gpio_gamepad.h"
+#include "pwm_audio.h"
 #include "menu.h"
 #include "nespad.h"
 #include "wiipad.h"
@@ -910,7 +912,11 @@ static int audio_free(bool toExt)
         return EXT_AUDIO_GET_FREE();
     }
 #endif
-#if HSTX
+#if FRENS_LCD && PWM_AUDIO_IS_ENABLED
+    // Keep the speaker ring below its high-water mark, in stereo frames.
+    int room = (int)PWM_AUDIO_TARGET_FRAMES - (int)pwm_audio_queued_frames();
+    return room > 0 ? room : 0;
+#elif HSTX
     int packets = HSTX_AUDIO_DI_HIGH_WATERMARK - (int)hstx_di_queue_get_level();
     return packets > 0 ? packets * 4 : 0;      // 4 samples per data island
 #else
@@ -921,7 +927,9 @@ static int audio_free(bool toExt)
 // Samples waiting to be played (HDMI or PicoDVI; 0 means the sink ran dry)
 static int audio_queued(void)
 {
-#if HSTX
+#if FRENS_LCD && PWM_AUDIO_IS_ENABLED
+    return (int)pwm_audio_queued_frames();
+#elif HSTX
     return (int)hstx_di_queue_get_level() * 4;
 #else
     return dvi_->getAudioRingBuffer().getFullReadableSize();
@@ -1356,14 +1364,15 @@ static void update_input(void)
         {
             continue;
         }
-        uint8_t v = (gp.buttons & io::GamePadState::Button::LEFT ? PAD_LEFT : 0) |
-                    (gp.buttons & io::GamePadState::Button::RIGHT ? PAD_RIGHT : 0) |
-                    (gp.buttons & io::GamePadState::Button::UP ? PAD_UP : 0) |
-                    (gp.buttons & io::GamePadState::Button::DOWN ? PAD_DOWN : 0) |
-                    (gp.buttons & io::GamePadState::Button::A ? PAD_A : 0) |
-                    (gp.buttons & io::GamePadState::Button::B ? PAD_B : 0) |
-                    (gp.buttons & io::GamePadState::Button::SELECT ? PAD_SELECT : 0) |
-                    (gp.buttons & io::GamePadState::Button::START ? PAD_START : 0);
+        const auto buttons = gp.buttons | (pad == 0 ? io::readGpioGamePad() : 0);
+        uint8_t v = (buttons & io::GamePadState::Button::LEFT ? PAD_LEFT : 0) |
+                    (buttons & io::GamePadState::Button::RIGHT ? PAD_RIGHT : 0) |
+                    (buttons & io::GamePadState::Button::UP ? PAD_UP : 0) |
+                    (buttons & io::GamePadState::Button::DOWN ? PAD_DOWN : 0) |
+                    (buttons & io::GamePadState::Button::A ? PAD_A : 0) |
+                    (buttons & io::GamePadState::Button::B ? PAD_B : 0) |
+                    (buttons & io::GamePadState::Button::SELECT ? PAD_SELECT : 0) |
+                    (buttons & io::GamePadState::Button::START ? PAD_START : 0);
 #if NES_PIN_CLK != -1
         v |= nespad_states[pad];
 #endif

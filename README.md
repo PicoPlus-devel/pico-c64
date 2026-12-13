@@ -121,6 +121,7 @@ the [releases page](https://github.com/PicoPlus-devel/pico-c64/releases/latest).
 | ----- | ------------ | ----- | ------------- | ------------- | -------------- |
 | [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) | HSTX | 8 MB | Yes | `./bld.sh -c 8` | `picoC64_AdafruitFruitJam_arm_piousb.uf2` |
 | [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) with the [Fruit Jam Touch Deck 2.8"](#fruit-jam-touch-deck) | LCD | 8 MB | Yes | `./bld.sh -c 19` | `picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
+| [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) handhelds | LCD | None | No | `./bld.sh -c 20` | `picoC64_PicoPocket_arm.uf2` |
 | [Pico 2 or Pimoroni Pico Plus 2 with an Adafruit DVI breakout and microSD breakout](https://github.com/PicoPlus-devel/pico-infonesPlus#raspberry-pi-pico-or-pico-2-setup-with-adafruit-hardware-and-breadboard), on a breadboard or on the [PicoNES PCB](#custom-pcbs) | HSTX | Pico Plus 2: 8 MB | With a Pico Plus 2 | `./bld.sh -c 2 -2` | `picoC64_AdafruitDVISD_pico2_arm.uf2` |
 | [Adafruit Metro RP2350](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-metro-rp2350) — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 5` | `picoC64_AdafruitMetroRP2350_arm.uf2` |
 | [Adafruit Feather RP2350](https://www.adafruit.com/product/6000) with a TLV320DAC3100 DAC and a microSD breakout — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 14` | `picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2` |
@@ -181,6 +182,35 @@ of the Fruit Jam binary.
 - The touch screen and the buttons of the Touch Deck are not used.
 - The USB-C port of the Fruit Jam appears on a computer as a serial port that carries the
   emulator's log messages, and in USB drive mode also as a drive.
+
+### PicoPocket and PicoPocket Royale
+
+The [PicoPocket and PicoPocket Royale](https://github.com/Megazoids-Hut/PicoPocket-Royale)
+are handhelds by Megazoid's Hut, built around a Raspberry Pi Pico 2, with a 320x240 display,
+a D-pad, four buttons, a speaker and a microSD card slot. Both use the same file,
+`picoC64_PicoPocket_arm.uf2`. Only the Pico 2 (RP2350) versions of the handhelds are
+supported.
+
+- **Buttons:** the D-pad is the joystick, A is fire and B is SPACE. X is START (RUN/STOP when
+  pressed on its own) and Y is SELECT, so Y + X opens the settings menu. RETURN and F1, which
+  other controllers have on X and Y, are not on the handhelds' buttons; programs are started
+  from the menu, see [Starting a program](#starting-a-program).
+- **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
+  of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
+  picture looks like a photographic negative, set **Invert Colors** in the settings menu to
+  ON. The choice is stored in `/lcd.txt` on the SD card and applies to every emulator and to
+  [pico-bootLoader](https://github.com/PicoPlus-devel/pico-bootLoader). The file can also be
+  written on a computer: the line `INVERT=1` inverts the colors, `INVERT=0` does not.
+- **Video:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck), one pixel of the C64
+  to one pixel of the display.
+- **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone
+  jack, at a fixed level.
+- **No PSRAM:** the C64 runs as described under [PSRAM](#psram); the Commodore 128 is not
+  offered.
+- **Serial keyboard:** on GPIO 0 (TX) and GPIO 1 (RX) of the expansion connector.
+
+Support for these handhelds was contributed by Gavin Knight
+([DynaMight1124](https://github.com/DynaMight1124)).
 
 ## Custom PCBs
 
