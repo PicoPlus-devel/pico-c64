@@ -123,7 +123,7 @@ the [releases page](https://github.com/PicoPlus-devel/pico-c64/releases/latest).
 | ----- | ------------ | ----- | ------------- | ------------- | -------------- |
 | [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) | HSTX | 8 MB | Yes | `./bld.sh -c 8` | `picoC64_AdafruitFruitJam_arm_piousb.uf2` |
 | [Adafruit Fruit Jam](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-fruit-jam) with the [Fruit Jam Touch Deck 2.8"](#fruit-jam-touch-deck) | LCD | 8 MB | Yes | `./bld.sh -c 19` | `picoC64_AdafruitFruitJamTouchDeck_arm_piousb.uf2` |
-| [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) handhelds | LCD | None | No | `./bld.sh -c 20` | `picoC64_PicoPocket_arm.uf2` |
+| [PicoPocket and PicoPocket Royale](#picopocket-and-picopocket-royale) handhelds | LCD | None | No | `./bld.sh -c 20 -2` | `picoC64_PicoPocket_arm.uf2` |
 | [Pico 2 or Pimoroni Pico Plus 2 with an Adafruit DVI breakout and microSD breakout](https://github.com/PicoPlus-devel/pico-infonesPlus#raspberry-pi-pico-or-pico-2-setup-with-adafruit-hardware-and-breadboard), on a breadboard or on the [PicoNES PCB](#custom-pcbs) | HSTX | Pico Plus 2: 8 MB | With a Pico Plus 2 | `./bld.sh -c 2 -2` | `picoC64_AdafruitDVISD_pico2_arm.uf2` |
 | [Adafruit Metro RP2350](https://github.com/PicoPlus-devel/pico-infonesPlus#adafruit-metro-rp2350) — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 5` | `picoC64_AdafruitMetroRP2350_arm.uf2` |
 | [Adafruit Feather RP2350](https://www.adafruit.com/product/6000) with a TLV320DAC3100 DAC and a microSD breakout — *untested* | HSTX | Optional | With PSRAM | `./bld.sh -c 14` | `picoC64_AdafruitFeatherRP2350_TLV320DAC3100_arm_piousb.uf2` |
@@ -213,7 +213,7 @@ versions of the handhelds.
 - **Video:** as on the [Fruit Jam Touch Deck](#fruit-jam-touch-deck), one pixel of the C64
   to one pixel of the display.
 - **Sound:** through the speaker, and on the PicoPocket Royale also through the headphone
-  jack, at a fixed level.
+  jack. *Volume* in the settings menu sets the level.
 - **No PSRAM:** the C64 runs as described under [PSRAM](#psram); the Commodore 128 is not
   offered.
 - **Serial keyboard:** on GPIO 0 (TX) and GPIO 1 (RX) of the expansion connector.

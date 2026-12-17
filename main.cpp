@@ -141,7 +141,7 @@ static void init_settings_visibility(void)
     v[MOPT_FONT_COLOR] = 1;
     v[MOPT_FONT_BACK_COLOR] = 1;
     v[MOPT_FRUITJAM_VUMETER] = ENABLE_VU_METER;
-    v[MOPT_FRUITJAM_VOLUME_CONTROL] = (HW_CONFIG == 8 || HW_CONFIG == 19);
+    v[MOPT_VOLUME_CONTROL] = FRENS_VOLUME_CONTROL;
     v[MOPT_OVERCLOCK] = 0;                      // one clock per board (see Clocks)
     v[MOPT_DISK] = 1;                           // in-game only (menu.cpp); N/A without a 1541 ROM
     v[MOPT_CASSETTE] = 1;
@@ -2614,11 +2614,6 @@ int main()
     FrensSettings::initSettings(FrensSettings::C64);
     Frens::setPreVideoInitTask(rom_store_update);   // (without PSRAM: the ROMs into flash)
     isFatalError = !Frens::initAll(selectedRom, CPUFreqKHz, 0, 0, AUDIOBUFFERSIZE, false, true);
-    // All of SRAM's heap claimed once (initAll does it only without PSRAM): newlib's
-    // malloc would otherwise sbrk a whole big block even when most of it is free at the
-    // top of the heap, and fail - or panic - with the memory sram_free() counts
-    Frens::claimHeap();
-    debug_heap("claimHeap");
     serial_keyboard_init();
 
     init_settings_visibility();
@@ -2659,7 +2654,7 @@ int main()
             debug_printf("Selected: %s\n", selectedRom);
         }
         *ErrorMessage = 0;
-        EXT_AUDIO_SETVOLUME(settings.fruitjamVolumeLevel);
+        Frens::setVolume(settings.volumeLevel);
 
         model = pick_model(selectedRom);
         if (model == CBM_MODEL_C128 && !c128)
