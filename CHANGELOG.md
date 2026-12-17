@@ -1,5 +1,7 @@
 # CHANGELOG
 
+**v0.4** adds support for the Adafruit Fruit Jam Touch Deck and the PicoPocket handhelds, extends the volume setting to more boards, and lets USB controllers recover by themselves when they briefly stop responding.
+
 **pico-c64** is a Commodore 64 and Commodore 128 emulator for RP2350 boards (Raspberry Pi Pico 2 and variants),
 based on the [esp32cbm](https://github.com/rlucencic/esp32cbm) emulation core by Robert
 Lucencic. Programs, disk images, tapes and cartridges are loaded from an SD card, video and
