@@ -200,10 +200,10 @@ four buttons, a speaker and a microSD card slot. The PicoPocket is also describe
 `picoC64_PicoPocket_arm.uf2`. This emulator needs an RP2350, so it runs only on the Pico 2
 versions of the handhelds.
 
-- **Buttons:** the D-pad is the joystick, A is fire and B is SPACE. X is START (RUN/STOP when
-  pressed on its own) and Y is SELECT, so Y + X opens the settings menu. RETURN and F1, which
-  other controllers have on X and Y, are not on the handhelds' buttons; programs are started
-  from the menu, see [Starting a program](#starting-a-program).
+- **Buttons:** the D-pad is the joystick, A is fire and B is SPACE. X (top left) is SELECT
+  and Y (top right) is START (RUN/STOP when pressed on its own), so X + Y opens the settings
+  menu. RETURN and F1, which other controllers have on X and Y, are not on the handhelds'
+  buttons; programs are started from the menu, see [Starting a program](#starting-a-program).
 - **Colors:** the display of the PicoPocket (2 inch) needs its colors inverted, the display
   of the PicoPocket Royale (2.8 inch) does not. Colors are not inverted by default. If the
   picture looks like a photographic negative, set **Invert Colors** in the settings menu to
